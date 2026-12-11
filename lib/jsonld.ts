@@ -57,6 +57,23 @@ export function homeJsonLd() {
   };
 }
 
+/**
+ * FAQPage structured data built from a page's EXISTING, client-confirmed FAQ
+ * content (config `faq.items`). No content is invented — it mirrors the Q&As
+ * already shown on the page, making them eligible for FAQ rich results.
+ */
+export function faqJsonLd(items: readonly { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((it) => ({
+      "@type": "Question",
+      name: it.q,
+      acceptedAnswer: { "@type": "Answer", text: it.a },
+    })),
+  };
+}
+
 /** BreadcrumbList + WebPage for an inner page. */
 export function pageJsonLd(route: RouteKey) {
   const r = routes[route];

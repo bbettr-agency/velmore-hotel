@@ -9,7 +9,7 @@ import { EnquirySection } from "@/components/site/EnquirySection";
 import { Footer } from "@/components/site/Footer";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { pageJsonLd } from "@/lib/jsonld";
+import { pageJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { pages } from "@/config/pages";
 
 export const metadata = pageMetadata("weddings");
@@ -19,6 +19,7 @@ export default function WeddingsPage() {
   return (
     <main id="main">
       <JsonLd data={pageJsonLd("weddings")} />
+      <JsonLd data={faqJsonLd(p.faq.items)} />
       <PageHero {...p.hero} />
       <Statement {...p.statement} />
       <FeatureSplit {...p.ceremonySplit} imageSide="right" tone="ivory" />
