@@ -12,7 +12,7 @@ import { StickyViewingCta } from "@/components/conferences/StickyViewingCta";
 import { Footer } from "@/components/site/Footer";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { pageJsonLd } from "@/lib/jsonld";
+import { pageJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { pages } from "@/config/pages";
 
 export const metadata = pageMetadata("conferences");
@@ -22,6 +22,7 @@ export default function ConferencesPage() {
   return (
     <main id="main">
       <JsonLd data={pageJsonLd("conferences")} />
+      <JsonLd data={faqJsonLd(p.faq.items)} />
 
       {/* Hero → Book a Venue Viewing (#book-viewing) · Explore the Venues (#venues) */}
       <PageHero {...p.hero} />

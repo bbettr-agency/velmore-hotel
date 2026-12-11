@@ -8,7 +8,7 @@ import { EnquirySection } from "@/components/site/EnquirySection";
 import { Footer } from "@/components/site/Footer";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { pageJsonLd } from "@/lib/jsonld";
+import { pageJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { pages } from "@/config/pages";
 
 export const metadata = pageMetadata("events");
@@ -18,6 +18,7 @@ export default function EventsPage() {
   return (
     <main id="main">
       <JsonLd data={pageJsonLd("events")} />
+      <JsonLd data={faqJsonLd(p.faq.items)} />
       <PageHero {...p.hero} />
       <Statement {...p.statement} />
       <FeatureSplit {...p.occasionsSplit} imageSide="left" tone="ivory" />

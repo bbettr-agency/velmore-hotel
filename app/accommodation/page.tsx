@@ -8,7 +8,7 @@ import { EnquirySection } from "@/components/site/EnquirySection";
 import { Footer } from "@/components/site/Footer";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { pageJsonLd } from "@/lib/jsonld";
+import { pageJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { pages } from "@/config/pages";
 
 export const metadata = pageMetadata("accommodation");
@@ -18,6 +18,7 @@ export default function AccommodationPage() {
   return (
     <main id="main">
       <JsonLd data={pageJsonLd("accommodation")} />
+      <JsonLd data={faqJsonLd(p.faq.items)} />
       <PageHero {...p.hero} />
       <Statement {...p.statement} />
       {/* the four room types — photography-led, alternating sides */}
